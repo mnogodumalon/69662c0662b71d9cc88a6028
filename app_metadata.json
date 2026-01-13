@@ -1,0 +1,187 @@
+{
+  "appgroup_id": "69662c0662b71d9cc88a6028",
+  "appgroup_name": "Kunden- und Rechnungsverwaltung",
+  "apps": {
+    "kunden": {
+      "app_id": "69662bed1051684b1431b374",
+      "name": "Kunden",
+      "controls": {
+        "kundennummer": {
+          "identifier": "kundennummer",
+          "label": "Kundennummer",
+          "type": "string",
+          "subtype": "text",
+          "fulltype": "string/text",
+          "description": "A string value not longer than 4000 characters (or `null`)."
+        },
+        "vorname": {
+          "identifier": "vorname",
+          "label": "Vorname",
+          "type": "string",
+          "subtype": "text",
+          "fulltype": "string/text",
+          "description": "A string value not longer than 4000 characters (or `null`)."
+        },
+        "nachname": {
+          "identifier": "nachname",
+          "label": "Nachname",
+          "type": "string",
+          "subtype": "text",
+          "fulltype": "string/text",
+          "description": "A string value not longer than 4000 characters (or `null`)."
+        },
+        "email": {
+          "identifier": "email",
+          "label": "E-Mail-Adresse",
+          "type": "string",
+          "subtype": "email",
+          "fulltype": "string/email",
+          "description": "A valid email address (or `null`)."
+        },
+        "telefon": {
+          "identifier": "telefon",
+          "label": "Telefonnummer",
+          "type": "string",
+          "subtype": "tel",
+          "fulltype": "string/tel",
+          "description": "A valid telephone number. Might include country prefix and should include area code (or `null`)."
+        },
+        "strasse": {
+          "identifier": "strasse",
+          "label": "Stra\u00dfe",
+          "type": "string",
+          "subtype": "text",
+          "fulltype": "string/text",
+          "description": "A string value not longer than 4000 characters (or `null`)."
+        },
+        "hausnummer": {
+          "identifier": "hausnummer",
+          "label": "Hausnummer",
+          "type": "string",
+          "subtype": "text",
+          "fulltype": "string/text",
+          "description": "A string value not longer than 4000 characters (or `null`)."
+        },
+        "postleitzahl": {
+          "identifier": "postleitzahl",
+          "label": "Postleitzahl",
+          "type": "string",
+          "subtype": "text",
+          "fulltype": "string/text",
+          "description": "A string value not longer than 4000 characters (or `null`)."
+        },
+        "stadt": {
+          "identifier": "stadt",
+          "label": "Stadt",
+          "type": "string",
+          "subtype": "text",
+          "fulltype": "string/text",
+          "description": "A string value not longer than 4000 characters (or `null`)."
+        }
+      }
+    },
+    "rechnungen": {
+      "app_id": "69662bf168c88ebf266e887b",
+      "name": "Rechnungen",
+      "controls": {
+        "rechnungsnummer": {
+          "identifier": "rechnungsnummer",
+          "label": "Rechnungsnummer",
+          "type": "string",
+          "subtype": "text",
+          "fulltype": "string/text",
+          "description": "A string value not longer than 4000 characters (or `null`)."
+        },
+        "rechnungsdatum": {
+          "identifier": "rechnungsdatum",
+          "label": "Rechnungsdatum",
+          "type": "date",
+          "subtype": "date",
+          "fulltype": "date/date",
+          "description": "A calendar date consisting of year, month and day. (Or `null`/`None`)\n\nThe field value will be a string in the format `<YYYY>-<MM>-<DD>` or `null`.\n\nFor example: `1642-12-25`."
+        },
+        "kunde": {
+          "identifier": "kunde",
+          "label": "Kunde",
+          "type": "applookup",
+          "subtype": "select",
+          "fulltype": "applookup/select",
+          "description": "A reference to another LivingApp record from a target lookup app (or `null`).\n\nThe field value will be a valid record URL in the form `https://<hostname>/rest/apps/<app-id>/records/<record-id>` or `null`.",
+          "lookup_app": "https://my.living-apps.de/rest/apps/69662bed1051684b1431b374"
+        },
+        "rechnungsbetrag": {
+          "identifier": "rechnungsbetrag",
+          "label": "Rechnungsbetrag (netto)",
+          "type": "number",
+          "subtype": null,
+          "fulltype": "number",
+          "description": "A decimal number value (or `null`).",
+          "precision": null
+        },
+        "steuerbetrag": {
+          "identifier": "steuerbetrag",
+          "label": "Steuerbetrag",
+          "type": "number",
+          "subtype": null,
+          "fulltype": "number",
+          "description": "A decimal number value (or `null`).",
+          "precision": null
+        },
+        "gesamtbetrag": {
+          "identifier": "gesamtbetrag",
+          "label": "Gesamtbetrag (brutto)",
+          "type": "number",
+          "subtype": null,
+          "fulltype": "number",
+          "description": "A decimal number value (or `null`).",
+          "precision": null
+        },
+        "zahlungsstatus": {
+          "identifier": "zahlungsstatus",
+          "label": "Zahlungsstatus",
+          "type": "lookup",
+          "subtype": "select",
+          "fulltype": "lookup/select",
+          "description": "One selected option of multiple available options (or `null`).\n\nThe available options are defined in the `lookup_data` attribute of this control's LivingApp.\n\nThe field value will be the key in this `lookup_data` attribute or `null`.",
+          "lookup_data": {
+            "offen": "Offen",
+            "teilweise_bezahlt": "Teilweise bezahlt",
+            "bezahlt": "Bezahlt",
+            "ueberfaellig": "\u00dcberf\u00e4llig",
+            "storniert": "Storniert"
+          }
+        },
+        "faelligkeitsdatum": {
+          "identifier": "faelligkeitsdatum",
+          "label": "F\u00e4lligkeitsdatum",
+          "type": "date",
+          "subtype": "date",
+          "fulltype": "date/date",
+          "description": "A calendar date consisting of year, month and day. (Or `null`/`None`)\n\nThe field value will be a string in the format `<YYYY>-<MM>-<DD>` or `null`.\n\nFor example: `1642-12-25`."
+        },
+        "zahlungsdatum": {
+          "identifier": "zahlungsdatum",
+          "label": "Zahlungsdatum",
+          "type": "date",
+          "subtype": "date",
+          "fulltype": "date/date",
+          "description": "A calendar date consisting of year, month and day. (Or `null`/`None`)\n\nThe field value will be a string in the format `<YYYY>-<MM>-<DD>` or `null`.\n\nFor example: `1642-12-25`."
+        },
+        "notizen": {
+          "identifier": "notizen",
+          "label": "Notizen",
+          "type": "string",
+          "subtype": "textarea",
+          "fulltype": "string/textarea",
+          "description": "A string value that can contain multiple lines of text (or `null`)."
+        }
+      }
+    }
+  },
+  "metadata": {
+    "apps_list": [
+      "Kunden",
+      "Rechnungen"
+    ]
+  }
+}
